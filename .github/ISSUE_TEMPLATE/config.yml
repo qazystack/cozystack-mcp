@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a vulnerability
+    url: https://github.com/qazystack/cozystack-mcp/security/advisories/new
+    about: Please report security problems privately, not as a public issue.
+  - name: A bug in Cozystack itself
+    url: https://github.com/cozystack/cozystack/issues
+    about: This project is unofficial. Platform bugs belong to the Cozystack repository.

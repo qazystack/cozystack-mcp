@@ -1,0 +1,5 @@
+/bin/
+/dist/
+# local tool state
+/.claude/
+/.trail/

@@ -1,0 +1,50 @@
+name: Bug report
+description: Something in cozystack-mcp does not work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please remove names, hostnames, addresses, tokens and log lines of a real installation before posting.
+        Use placeholders such as `tenant-example` and `example.org`.
+  - type: input
+    id: version
+    attributes:
+      label: cozystack-mcp version
+      description: Output of `cozystack-mcp --version`
+    validations:
+      required: true
+  - type: input
+    id: cozystack
+    attributes:
+      label: Cozystack version
+      placeholder: v1.8.0
+    validations:
+      required: true
+  - type: input
+    id: start
+    attributes:
+      label: How the server is started
+      description: Flags, stdio or HTTP, and the MCP client
+      placeholder: cozystack-mcp --namespace tenant-example --toolsets apps,inspect (Claude Code)
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The tool call, its input and the answer or error
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: Output of --check (optional)
+      description: "`cozystack-mcp --check` with the same flags. It contains no credentials, but check it for names you do not want to publish."
+      render: json

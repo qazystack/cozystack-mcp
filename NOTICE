@@ -1,0 +1,11 @@
+cozystack-mcp
+Copyright 2026 HBS LLP and contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This is an independent community project. It is not affiliated with or endorsed by the
+Cozystack project. "Cozystack" is used only to describe compatibility.
+
+Release binaries include third-party Go modules under the Apache-2.0, BSD-3-Clause, MIT and
+ISC licences. The list for each release is in the SBOM files attached to it; to print it
+for a source tree run `make licenses`.

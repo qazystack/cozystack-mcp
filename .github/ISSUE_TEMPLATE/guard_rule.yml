@@ -1,0 +1,58 @@
+name: Guard rule
+description: Propose a new guard rule, or report one that is wrong or out of date
+labels: [guard-rule]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: This is about
+      options:
+        - A new rule
+        - A rule that is wrong or out of date
+        - A rule that is too strict
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: Application kind
+      placeholder: Postgres
+    validations:
+      required: true
+  - type: input
+    id: cozystack
+    attributes:
+      label: Cozystack version where you saw it
+      placeholder: v1.8.0
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: The change
+      description: What the user changes in the spec (a small patch is ideal)
+      render: yaml
+    validations:
+      required: true
+  - type: textarea
+    id: effect
+    attributes:
+      label: What the platform then does
+      description: Link a release note, an issue or the chart line if you can
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Suggested severity
+      options:
+        - block (cannot work, or destroys data with no way back)
+        - requires (allowed with evidence, such as a fresh backup)
+        - warn (legitimate when done on purpose)
+        - info (operational note)
+    validations:
+      required: true
+  - type: textarea
+    id: instead
+    attributes:
+      label: What to do instead

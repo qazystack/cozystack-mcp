@@ -1,0 +1,53 @@
+version: 2
+project_name: cozystack-mcp
+
+builds:
+  - id: cozystack-mcp
+    main: ./cmd/cozystack-mcp
+    binary: cozystack-mcp
+    env:
+      - CGO_ENABLED=0
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w -X main.version={{ .Version }}
+    mod_timestamp: "{{ .CommitTimestamp }}"
+
+archives:
+  - id: default
+    formats: [tar.gz]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    files:
+      - LICENSE
+      - NOTICE
+      - README.md
+      - CHANGELOG.md
+
+checksum:
+  name_template: checksums.txt
+
+sboms:
+  - id: archives
+    artifacts: archive
+
+snapshot:
+  version_template: "{{ incpatch .Version }}-snapshot-{{ .ShortCommit }}"
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^ci:"
+      - "^chore:"
+
+release:
+  prerelease: auto
+  footer: |
+    Full notes: [CHANGELOG.md](https://github.com/qazystack/cozystack-mcp/blob/{{ .Tag }}/CHANGELOG.md).
+    Verify the download with `sha256sum --check --ignore-missing checksums.txt`.
